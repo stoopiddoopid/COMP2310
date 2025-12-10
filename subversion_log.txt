@@ -1,0 +1,530 @@
+URL to view log online:
+https://source.eait.uq.edu.au/viewvc/csse2310-2025-sem1/csse2310-s4892590/trunk/a4/?view=log
+
+Retrieving logs at Fri May 30 12:47:06 AEST 2025
+------------------------------------------------------------------------
+r1 | uqpsutto@uq.edu.au | 2025-03-04 20:37:06 +1000 (Tue, 04 Mar 2025) | 1 line
+Changed paths:
+   A /trunk
+   A /trunk/a4
+
+Initial repository structure
+
+
+------------------------------------------------------------------------
+r93 | s4892590@uq.edu.au | 2025-05-13 11:40:18 +1000 (Tue, 13 May 2025) | 1 line
+Changed paths:
+   A /trunk/a4/Makefile
+   A /trunk/a4/uqfaceclient.c
+   A /trunk/a4/uqfacedetect.c
+
+Creates inital c files for uqfaceclient and uqfacedetect as well as a Makefile to compile and run uqfaceclient
+
+Index: Makefile
+ Makefile |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+Index: uqfaceclient.c
+ uqfaceclient.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
+Index: uqfacedetect.c
+ uqfacedetect.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+------------------------------------------------------------------------
+r94 | s4892590@uq.edu.au | 2025-05-13 14:52:36 +1000 (Tue, 13 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Sets up cmdlineargs struct and the associated initialisation function
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r95 | s4892590@uq.edu.au | 2025-05-13 19:46:15 +1000 (Tue, 13 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Adds functionality for parsing command line arguments and the ability to exit with the correct exit codes and exit messages
+
+Index: uqfaceclient.c
+ uqfaceclient.c |  113 ++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 105 insertions(+), 8 deletions(-)
+
+------------------------------------------------------------------------
+r96 | s4892590@uq.edu.au | 2025-05-13 21:03:51 +1000 (Tue, 13 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Adds the check_files(), check_input_file() and check_output_file() functions to check whether the input and output files can be opened for reading and writing respectively. Ensures that the program exits with the appropriate message and exit code if an error occurs while opening the files
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   96 ++++++++++++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 78 insertions(+), 18 deletions(-)
+
+------------------------------------------------------------------------
+r97 | s4892590@uq.edu.au | 2025-05-13 21:58:34 +1000 (Tue, 13 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Adds functionality for connecting to a server based on the given port number from the command line and exitiing with an approporate exit message and exit code if attempt at connection failed
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   53 ++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r98 | s4892590@uq.edu.au | 2025-05-15 20:42:49 +1000 (Thu, 15 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Adds functionality for reading binary files using fread() and storing the data in the args struct with type uint32_t*
+
+Index: uqfaceclient.c
+ uqfaceclient.c |  102 ++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 91 insertions(+), 11 deletions(-)
+
+------------------------------------------------------------------------
+r99 | s4892590@uq.edu.au | 2025-05-16 09:49:33 +1000 (Fri, 16 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/Makefile
+   M /trunk/a4/uqfaceclient.c
+
+Changes the get_file_data() function so that it correctly gets ALL the data from the input files given on the command line. Furthermore, this commit also changes the connect_to_server() function so that it does not wait for a response from a server before returning
+
+Index: Makefile
+ Makefile |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+Index: uqfaceclient.c
+ uqfaceclient.c |   60 +++++++++++++++++++++++++++++++--------------------------
+ 1 file changed, 33 insertions(+), 27 deletions(-)
+
+------------------------------------------------------------------------
+r100 | s4892590@uq.edu.au | 2025-05-18 17:02:05 +1000 (Sun, 18 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   A /trunk/a4/util.c
+   A /trunk/a4/util.h
+
+Adds function make_request() which relies on the function construct_request() in the util.c file. Request to be sent to the server is constructed based on the communication protocol defined in the spec with all the required file data. nc server successfully reads the binary data from replace and detect files
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   60 +++++++++++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 52 insertions(+), 8 deletions(-)
+Index: util.c
+ util.c |   49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+Index: util.h
+ util.h |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+------------------------------------------------------------------------
+r101 | s4892590@uq.edu.au | 2025-05-20 14:32:44 +1000 (Tue, 20 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/util.c
+
+Reads in response from server and outputs a communication error if the response does not follow the communication protocol. Prints the binary output given by the server to stdout
+
+Index: uqfaceclient.c
+ uqfaceclient.c |  141 ++++++++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 120 insertions(+), 21 deletions(-)
+Index: util.c
+ util.c |    9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r102 | s4892590@uq.edu.au | 2025-05-21 20:04:12 +1000 (Wed, 21 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+
+Sets up all command line parsing including any validation required for any of the arguments for the server program uqfacedetect
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |  149 +++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 146 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r103 | s4892590@uq.edu.au | 2025-05-22 11:25:59 +1000 (Thu, 22 May 2025) | 3 lines
+Changed paths:
+   M /trunk/a4/Makefile
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Fixes an issue with uqfaceclient sending extra NULL characters in the request and extends uqfacedetect to contain some CascadeClassifiers functionality, including checking if the faces and eyes cascade files could be loaded. Edits the Makefile so that additional linking required for openCV is present. 
+
+
+
+Index: Makefile
+ Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: uqfaceclient.c
+ uqfaceclient.c |   15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |   65 +++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 59 insertions(+), 6 deletions(-)
+Index: util.c
+ util.c |   25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+------------------------------------------------------------------------
+r104 | s4892590@uq.edu.au | 2025-05-22 23:00:22 +1000 (Thu, 22 May 2025) | 3 lines
+Changed paths:
+   M /trunk/a4/Makefile
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Adds accurate handeling of responses received from the server and fixes small issues with cmdline parsing and exit handling by the client program
+
+
+
+Index: Makefile
+ Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: uqfaceclient.c
+ uqfaceclient.c |  112 ++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 56 insertions(+), 56 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |  146 ++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 140 insertions(+), 6 deletions(-)
+Index: util.c
+ util.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r105 | s4892590@uq.edu.au | 2025-05-22 23:37:55 +1000 (Thu, 22 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+
+Begins to free memory allocated in uqfaceclient
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   78 ++++++++++++++++++++++++++++++---------------------------
+ 1 file changed, 42 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r106 | s4892590@uq.edu.au | 2025-05-23 11:05:35 +1000 (Fri, 23 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/Makefile
+   M /trunk/a4/uqfaceclient.c
+
+The client program now frees all memory allocated in a variety of situations and takes into account exits due to errors as well
+
+Index: Makefile
+ Makefile |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+Index: uqfaceclient.c
+ uqfaceclient.c |   20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r107 | s4892590@uq.edu.au | 2025-05-23 22:08:12 +1000 (Fri, 23 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/Makefile
+   M /trunk/a4/uqfacedetect.c
+
+Adds open_listen() method in uqfacedetect.c to listen for connections and reporting the port
+
+Index: Makefile
+ Makefile |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |  103 ++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 98 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r108 | s4892590@uq.edu.au | 2025-05-24 06:40:00 +1000 (Sat, 24 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+The program can now successfully allow clients to connect to uqfacedetect even when ephemeral ports are used
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   57 +++++++++++++--------------------------------------------
+ 1 file changed, 13 insertions(+), 44 deletions(-)
+
+------------------------------------------------------------------------
+r109 | s4892590@uq.edu.au | 2025-05-25 10:11:46 +1000 (Sun, 25 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Adds functionality to detect when incorrect prefix is given (bad request) and sends the response file as a result tp the client
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  293 +++++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 211 insertions(+), 82 deletions(-)
+Index: util.c
+ util.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r110 | s4892590@uq.edu.au | 2025-05-26 10:47:43 +1000 (Mon, 26 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+   M /trunk/a4/util.h
+
+Adds functionality to send error messages to the client when the request from the client holds invalid information
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  555 +++++++++++++++++++++++++++++++++------------------------
+ 1 file changed, 331 insertions(+), 224 deletions(-)
+Index: util.c
+ util.c |   44 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 39 insertions(+), 5 deletions(-)
+Index: util.h
+ util.h |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r111 | s4892590@uq.edu.au | 2025-05-26 20:23:43 +1000 (Mon, 26 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Finishes adding functionality for processing detectImage files where the face and eyes are both circled, currently only allows one client
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   44 ++++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
+Index: util.c
+ util.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r112 | s4892590@uq.edu.au | 2025-05-27 15:05:45 +1000 (Tue, 27 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Program is now able to handle one replacement request from a single client
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  200 ++++++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 149 insertions(+), 51 deletions(-)
+
+------------------------------------------------------------------------
+r113 | s4892590@uq.edu.au | 2025-05-27 15:20:13 +1000 (Tue, 27 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Server is now able to handle two face replacement requests sent sequentially by the same client as well as from two different clientssending requests seperately
+
+Index: uqfacedetect.c
+ uqfacedetect.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r114 | s4892590@uq.edu.au | 2025-05-28 22:49:23 +1000 (Wed, 28 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+The server can now handle detection requests from two clients connecting simultaneously and sending requests simultaneously without causing race conditions
+
+Index: uqfacedetect.c
+ uqfacedetect.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+------------------------------------------------------------------------
+r115 | s4892590@uq.edu.au | 2025-05-29 10:30:36 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+successfully limits the number of connections able to connect to the server
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   34 ++++++++++++++++++++++++++++------
+ 1 file changed, 28 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r116 | s4892590@uq.edu.au | 2025-05-29 12:02:31 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Sends the correct error message when faces are not detected in the image given by the client
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   62 ++++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 37 insertions(+), 25 deletions(-)
+
+------------------------------------------------------------------------
+r117 | s4892590@uq.edu.au | 2025-05-29 15:08:45 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+
+Adds comments for all functions in uqfaceclient for better readability
+
+Index: uqfaceclient.c
+ uqfaceclient.c |  293 +++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 276 insertions(+), 17 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r118 | s4892590@uq.edu.au | 2025-05-29 15:55:02 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Adds comments to functions in uqfacedetect for added readability
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  184 +++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 180 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r119 | s4892590@uq.edu.au | 2025-05-29 18:38:36 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Adds final comments to uqfacedetect for optimal readability
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  196 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 194 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r120 | s4892590@uq.edu.au | 2025-05-29 23:24:53 +1000 (Thu, 29 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+
+Edits made to the comments in uqfacdetect
+
+Index: uqfaceclient.c
+ uqfaceclient.c |  497 +++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 254 insertions(+), 243 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |  428 ++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 214 insertions(+), 214 deletions(-)
+
+------------------------------------------------------------------------
+r121 | s4892590@uq.edu.au | 2025-05-30 09:08:23 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+
+Makes edits so that code better adheres to the style guide
+
+Index: uqfaceclient.c
+ uqfaceclient.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |   36 ++++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r122 | s4892590@uq.edu.au | 2025-05-30 09:18:08 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Gets rid of unused parameters from functions in uqfacedetect
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r123 | s4892590@uq.edu.au | 2025-05-30 10:24:45 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+   M /trunk/a4/util.h
+
+Reformatted code
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+Index: util.c
+ util.c |   97 +++++++++++++++++++++++++++++------------------------------------
+ 1 file changed, 44 insertions(+), 53 deletions(-)
+Index: util.h
+ util.h |    6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r124 | s4892590@uq.edu.au | 2025-05-30 10:55:37 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Refactors code to remove some repeated code
+
+Index: uqfacedetect.c
+ uqfacedetect.c |  107 +++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 56 insertions(+), 51 deletions(-)
+
+------------------------------------------------------------------------
+r125 | s4892590@uq.edu.au | 2025-05-30 11:26:09 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Adds more comments, reformats and style checks
+
+Index: uqfaceclient.c
+ uqfaceclient.c |    5 -----
+ 1 file changed, 5 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |   63 ++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 60 insertions(+), 3 deletions(-)
+Index: util.c
+ util.c |   27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+------------------------------------------------------------------------
+r126 | s4892590@uq.edu.au | 2025-05-30 12:22:33 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+   M /trunk/a4/util.c
+
+Final touches
+
+Index: uqfaceclient.c
+ uqfaceclient.c |    2 ++
+ 1 file changed, 2 insertions(+)
+Index: uqfacedetect.c
+ uqfacedetect.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+Index: util.c
+ util.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r127 | s4892590@uq.edu.au | 2025-05-30 12:23:37 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfacedetect.c
+
+Removes unused function
+
+Index: uqfacedetect.c
+ uqfacedetect.c |   13 -------------
+ 1 file changed, 13 deletions(-)
+
+------------------------------------------------------------------------
+r128 | s4892590@uq.edu.au | 2025-05-30 12:46:57 +1000 (Fri, 30 May 2025) | 1 line
+Changed paths:
+   M /trunk/a4/uqfaceclient.c
+   M /trunk/a4/uqfacedetect.c
+
+cleans up correctly in client
+
+Index: uqfaceclient.c
+ uqfaceclient.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+Index: uqfacedetect.c
+ uqfacedetect.c |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
